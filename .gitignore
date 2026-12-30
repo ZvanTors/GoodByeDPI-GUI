@@ -30,6 +30,7 @@ MANIFEST
 *.spec
 build/
 dist/
+.qwen/
 
 # Unit test / coverage
 # ---------------------------------------------------------------

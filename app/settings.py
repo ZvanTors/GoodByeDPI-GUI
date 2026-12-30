@@ -39,5 +39,28 @@ class AppSettings:
     def geometry(self, v) -> None:
         self._s.setValue("geometry", v)
 
+    # --- Window rect (QML window: plain x/y/w/h) --------------------
+    @property
+    def win_x(self):
+        return self._s.value("win_x", None, type=int)
+
+    @property
+    def win_y(self):
+        return self._s.value("win_y", None, type=int)
+
+    @property
+    def win_w(self):
+        return self._s.value("win_w", None, type=int)
+
+    @property
+    def win_h(self):
+        return self._s.value("win_h", None, type=int)
+
+    def set_window_rect(self, x: int, y: int, w: int, h: int) -> None:
+        self._s.setValue("win_x", int(x))
+        self._s.setValue("win_y", int(y))
+        self._s.setValue("win_w", int(w))
+        self._s.setValue("win_h", int(h))
+
     def sync(self) -> None:
         self._s.sync()

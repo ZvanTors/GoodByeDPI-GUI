@@ -217,6 +217,7 @@ cd GoodByeDPI-GUI</code></pre>
   --name "GoodByeDPI GUI" ^
   --add-data "assets;assets" ^
   --add-data "bin;bin" ^
+  --add-data "app/ui/qml;app/ui/qml" ^
   --icon=assets/logo.ico ^
   main.py</code></pre>
 
@@ -274,26 +275,25 @@ cd GoodByeDPI-GUI</code></pre>
     ├── validator.py            ← custom-arguments validator
     │
     ├── core/                   ← services &amp; business logic
-    │   ├── controller.py       ← wires UI, tray, settings, updater
+    │   ├── controller.py       ← QML backend (properties, signals, slots)
+    │   ├── log_model.py        ← live-log list model (capped at 2000 lines)
     │   ├── updater.py          ← GitHub release checker (QThread)
     │   └── logging_setup.py    ← rotating file logger
     │
     └── ui/                     ← presentation layer
-        ├── main_window.py      ← main window (signals only)
-        ├── dialogs.py          ← UpdateDialog / AboutDialog /
-        │                          DonateDialog / Args Guide
-        ├── widgets.py          ← StatusDot, StatusPill, UptimeChip,
-        │                          ModeCard, ModeCardGroup,
-        │                          Toast, ToastManager, AnimatedButton
-        ├── theme.py            ← Catppuccin-inspired QSS
-        └── tray.py             ← system tray icon &amp; menu</code></pre>
+        ├── tray.py             ← system tray icon &amp; menu
+        └── qml/                ← Qt Quick front end
+            ├── Main.qml        ← main window (aurora dark theme)
+            ├── Theme.qml       ← design tokens (singleton)
+            └── components/     ← cards, buttons, toasts, dialogs,
+                                  live log, arguments guide</code></pre>
 
 <p>
 <strong>Design notes:</strong>
 </p>
 <ul>
-  <li><strong>UI is pure</strong> — <code>app/ui/</code> only emits Qt signals and never performs business logic.</li>
-  <li><strong>Core is testable</strong> — <code>app/core/</code> has no direct dependency on widgets.</li>
+  <li><strong>UI is declarative</strong> — the Qt Quick (QML) front end in <code>app/ui/qml/</code> binds to the backend and never performs business logic.</li>
+  <li><strong>Core is testable</strong> — <code>app/core/</code> exposes state via Qt properties/signals/slots and has no direct dependency on QML items.</li>
   <li><strong>Cross-cutting helpers</strong> (<code>utils</code>, <code>settings</code>, <code>validator</code>, <code>logging_setup</code>) sit at the package root or in <code>core/</code>.</li>
   <li><strong>Bundled resources</strong> are resolved via <code>utils.resource_path()</code>, so paths work both from source and inside a PyInstaller build.</li>
   <li><strong>Landing page</strong> lives in <code>docs/</code> and is served via GitHub Pages.</li>
